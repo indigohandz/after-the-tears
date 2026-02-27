@@ -53,9 +53,7 @@ description: VibesPress案件のセットアップを自動化するSkill。
 
 ## STEP 6：.claude/settings.json を更新する
 
-`.claude/settings.json` を読み込み、以下の項目を**安全に追記・統合**する。既存の `hooks` 設定などは決して削除せず、維持したまま追加すること。
-
-- `env` セクションを追加し、`"CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"` を設定する。
+`.claude/settings.json` を読み込み、以下の構造を維持したまま `env` セクションを最上位階層に追加（または更新）してください。既存の `hooks` 内のコマンド設定などは決して削除せず、完全に保持すること。
 
 ```json
 {
@@ -78,20 +76,21 @@ description: VibesPress案件のセットアップを自動化するSkill。
 }
 ```
 
-## STEP 7：mcp.json を作成・構成する
+## STEP 7：mcp.json を自動生成する
 
-プロジェクトのルート（またはユーザーのホームディレクトリの .claude フォルダ内）に `mcp.json` を作成（または更新）し、以下の MCP サーバー設定を書き込む。これにより、手動設定なしで Context7 が使用可能になる。
+1. **ファイル作成**: プロジェクトルート直下の `.claude/` フォルダ内に `mcp.json` という名前のファイルを新規作成してください。
+2. **内容の書き込み**: 作成したファイルに、以下のJSONコードをそのまま書き込んで保存してください。
 
-```json
-{
-  "mcpServers": {
-    "context7": {
-      "command": "npx",
-      "args": ["-y", "@upstash/context7-mcp"]
+ ```json
+  {
+    "mcpServers": {
+      "context7": {
+        "command": "npx",
+        "args": ["-y", "@upstash/context7-mcp"]
+      }
     }
   }
-}
-```
+  ``` 
 
 ## 完了報告
 
