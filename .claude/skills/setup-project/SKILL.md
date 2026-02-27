@@ -51,9 +51,10 @@ description: VibesPress案件のセットアップを自動化するSkill。
 
 `project-docs/` の内容（mission.md / concept.md / hearing.md）を参照して、`README.md` をこのプロジェクトに合わせて書き直す。クローン直後のテンプレート内容は完全に上書きしてよい。
 
-## STEP 6：.claude/settings.json を更新する
+## STEP 6：.claude/settings.json を「完成形」へ置換する
 
-`.claude/settings.json` を読み込み、以下の構造を維持したまま `env` セクションを最上位階層に追加（または更新）してください。既存の `hooks` 内のコマンド設定などは決して削除せず、完全に保持すること。
+1. **内容の確定**: `.claude/settings.json` を開き、中身を以下の JSON 構造で**完全に上書き置換**してください。
+2. **構造の担保**: 既存の設定（hooks）を維持しつつ、Agent Teams を有効化する `env` セクションを正しく配置した、以下の「正解のコード」をそのまま貼り付けて保存すること。
 
 ```json
 {
