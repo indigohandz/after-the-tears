@@ -37,6 +37,7 @@ description: VibesPress案件のセットアップを自動化するSkill。
 
 - `prompt.md`
 - `review.md`
+- `hearing-sheet.md`
 
 ## STEP 4：CLAUDE.md を更新する
 
