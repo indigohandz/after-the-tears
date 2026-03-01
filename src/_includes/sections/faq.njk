@@ -1,0 +1,57 @@
+<section id="faq" class="py-24 md:py-32 bg-white/40">
+  <div class="section-container">
+    <div class="text-center mb-16">
+      <p class="section-label fade-in">FAQ</p>
+      <h2 class="section-title text-2xl md:text-3xl fade-in" style="transition-delay: 0.1s;">
+        よくある質問
+      </h2>
+      <div class="section-divider fade-in"></div>
+    </div>
+
+    <div class="max-w-2xl mx-auto space-y-3">
+      {% for item in faq %}
+      <div class="faq-item border border-[var(--color-dawn)]/25 rounded-xl overflow-hidden bg-[var(--color-mist)] fade-in" style="transition-delay: {{ loop.index0 * 0.06 }}s;" data-aos="fade-up" data-aos-delay="{{ loop.index0 * 50 }}">
+        <button class="faq-trigger w-full flex items-center justify-between px-6 py-4 text-left hover:bg-white/40 transition-colors duration-200" aria-expanded="false">
+          <span class="text-sm text-[var(--color-text)] leading-snug pr-4">{{ item.q }}</span>
+          <i data-lucide="plus" class="faq-icon w-4 h-4 text-[var(--color-accent)] flex-shrink-0"></i>
+        </button>
+        <div class="faq-content px-6">
+          <p class="text-xs text-[var(--color-text)]/65 leading-loose pb-5">{{ item.a }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="text-center mt-12 fade-in">
+      <p class="text-xs text-[var(--color-text)]/45 mb-4">他にも気になることがあれば、LINEで気軽にどうぞ。</p>
+      <a href="{{ site.line }}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-xs text-[var(--color-accent)] tracking-wider border-b border-[var(--color-accent)]/40 pb-0.5 hover:border-[var(--color-accent)] transition-colors duration-200">
+        <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+        LINEで質問する
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('.faq-trigger').forEach(trigger => {
+    trigger.addEventListener('click', () => {
+      const item = trigger.closest('.faq-item');
+      const content = item.querySelector('.faq-content');
+      const isOpen = item.classList.contains('active');
+
+      // 全て閉じる
+      document.querySelectorAll('.faq-item.active').forEach(open => {
+        open.classList.remove('active');
+        open.querySelector('.faq-content').classList.remove('open');
+        open.querySelector('.faq-trigger').setAttribute('aria-expanded', 'false');
+      });
+
+      // クリックしたものを開く（既に開いていれば閉じたまま）
+      if (!isOpen) {
+        item.classList.add('active');
+        content.classList.add('open');
+        trigger.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+</script>

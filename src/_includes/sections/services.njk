@@ -1,0 +1,72 @@
+<section id="services" class="py-24 md:py-32 bg-white/40">
+  <div class="section-container">
+    <!-- ヘッダー -->
+    <div class="text-center mb-16">
+      <p class="section-label fade-in">Services</p>
+      <h2 class="section-title text-2xl md:text-3xl fade-in" style="transition-delay: 0.1s;">
+        4つのお手伝い
+      </h2>
+      <div class="section-divider fade-in"></div>
+      <p class="text-sm text-[var(--color-text)]/50 max-w-md mx-auto leading-loose mt-6 fade-in" style="transition-delay: 0.2s;">
+        どれがいいか分からなくても大丈夫です。<br>LINEで相談しながら一緒に考えます。
+      </p>
+    </div>
+
+    <!-- ムード画像 -->
+    <div class="relative rounded-2xl overflow-hidden mb-12 h-48 md:h-56 max-w-2xl mx-auto fade-in" style="transition-delay: 0.15s;" data-aos="fade-up">
+      <img
+        src="https://images.unsplash.com/photo-1686021799733-db9b5e4d6dee?w=1200&q=80&fm=webp&fit=crop"
+        alt="丁寧に包まれた思い出の品"
+        loading="lazy"
+        decoding="async"
+        class="w-full h-full object-cover"
+      >
+      <div class="absolute inset-0" style="background: linear-gradient(to right, rgba(240,235,232,0.55) 0%, transparent 50%, rgba(240,235,232,0.35) 100%);"></div>
+      <p class="absolute bottom-5 left-6 font-serif text-sm text-[var(--color-text)]/80 tracking-wider">
+        ひとつひとつ、丁寧に。
+      </p>
+    </div>
+
+    <!-- サービスカード一覧 -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+      {% for service in services %}
+      <div class="service-card rounded-2xl p-6 flex flex-col fade-in" style="transition-delay: {{ loop.index0 * 0.1 }}s;" data-aos="fade-up" data-aos-delay="{{ loop.index0 * 80 }}">
+        <!-- アイコン -->
+        <div class="w-10 h-10 rounded-full bg-[var(--color-mist)] flex items-center justify-center mb-4">
+          <i data-lucide="{{ service.icon }}" class="w-4 h-4 text-[var(--color-accent)]"></i>
+        </div>
+
+        <!-- サービス名 -->
+        <h3 class="font-serif text-lg text-[var(--color-text)] mb-1 leading-snug">{{ service.name }}</h3>
+        <p class="text-xs text-[var(--color-accent)] tracking-wider mb-3">{{ service.tagline }}</p>
+
+        <!-- 概要 -->
+        <p class="text-xs text-[var(--color-text)]/60 leading-loose mb-4 flex-1">{{ service.summary }}</p>
+
+        <!-- 価格 -->
+        <div class="flex items-center gap-2 mb-5">
+          <i data-lucide="tag" class="w-3 h-3 text-[var(--color-dawn)]"></i>
+          <span class="text-sm text-[var(--color-text)]/70">{{ service.price }}</span>
+          {% if service.priceNote %}
+          <span class="text-xs text-[var(--color-text)]/40">（{{ service.priceNote }}）</span>
+          {% endif %}
+        </div>
+
+        <!-- ボタン -->
+        <button
+          class="w-full py-2.5 border border-[var(--color-dawn)] text-[var(--color-text)]/70 text-xs tracking-widest rounded-full hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] transition-all duration-300"
+          data-service-id="{{ service.id }}"
+          aria-label="{{ service.name }}の詳細を見る"
+        >
+          くわしく見る
+        </button>
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- 注釈 -->
+    <p class="text-center text-xs text-[var(--color-text)]/35 mt-10 fade-in">
+      複数のサービスを組み合わせてご利用いただけます。詳細はLINEにてご相談ください。
+    </p>
+  </div>
+</section>

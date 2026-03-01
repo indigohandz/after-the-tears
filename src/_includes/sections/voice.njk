@@ -1,0 +1,35 @@
+<section id="voice" class="py-24 md:py-32 relative overflow-hidden"
+  style="background-image: url('https://images.unsplash.com/photo-1772208392422-bb2f2609097a?w=1200&q=80&fm=webp&fit=crop'); background-size: cover; background-position: center;">
+  <div class="absolute inset-0" style="background: rgba(240,235,232,0.30);"></div>
+
+  <div class="section-container relative z-10">
+    <div class="text-center mb-16">
+      <p class="section-label fade-in">Voice</p>
+      <h2 class="section-title text-2xl md:text-3xl fade-in" style="transition-delay: 0.1s;">
+        手放してよかった
+      </h2>
+      <div class="section-divider fade-in"></div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-3xl mx-auto">
+      {% for item in voice %}
+      <figure class="bg-white/70 backdrop-blur-sm rounded-2xl p-6 border border-[var(--color-dawn)]/20 fade-in" style="transition-delay: {{ loop.index0 * 0.15 }}s;" data-aos="fade-up" data-aos-delay="{{ loop.index0 * 100 }}">
+        <i data-lucide="quote" class="w-6 h-6 text-[var(--color-dawn)] mb-4"></i>
+        <blockquote class="text-xs text-[var(--color-text)]/70 leading-loose mb-4">
+          {{ item.quote }}
+        </blockquote>
+        <figcaption class="flex items-center justify-between">
+          <div>
+            <span class="text-xs text-[var(--color-text)]/40">{{ item.from }}</span>
+          </div>
+          <span class="text-xs text-[var(--color-accent)]/60 tracking-wider">{{ item.service }}</span>
+        </figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+
+    <p class="text-center text-xs text-[var(--color-text)]/35 mt-10 fade-in">
+      ※ プライバシー保護のため、一部内容を編集しています。
+    </p>
+  </div>
+</section>

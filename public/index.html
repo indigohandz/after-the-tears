@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ナミダ・ノ・アト | ナミダ・ノ・アト</title>
+  <meta name="description" content="別れた恋人との思い出の品を、感謝と区切りとともに整理するお手伝いをします。">
+  <meta property="og:title" content="ナミダ・ノ・アト">
+  <meta property="og:description" content="別れた恋人との思い出の品を、感謝と区切りとともに整理するお手伝いをします。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://namida-no-ato.com">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS v4 CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <!-- AOS (Animate On Scroll) -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+
+  <style type="text/tailwindcss">
+    :root {
+      --color-mist: #f0ebe8;
+      --color-dawn: #c9b8b0;
+      --color-horizon: #8a9bb3;
+      --color-text: #3d3530;
+      --color-accent: #b5927a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-weight: 300;
+      color: var(--color-text);
+      background-color: var(--color-mist);
+      line-height: 1.9;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-serif {
+      font-family: 'Noto Serif JP', serif;
+    }
+
+    /* フェードインアニメーション（Intersection Observer 用） */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .fade-in-delay-1 { transition-delay: 0.1s; }
+    .fade-in-delay-2 { transition-delay: 0.2s; }
+    .fade-in-delay-3 { transition-delay: 0.3s; }
+    .fade-in-delay-4 { transition-delay: 0.4s; }
+
+    /* セクション共通 */
+    .section-container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .section-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'Noto Serif JP', serif;
+      font-weight: 300;
+      color: var(--color-text);
+      line-height: 1.5;
+    }
+
+    /* 区切り線 */
+    .section-divider {
+      width: 40px;
+      height: 1px;
+      background-color: var(--color-dawn);
+      margin: 1.5rem auto;
+    }
+
+    /* モーダル prose スタイル */
+    #modal-detail strong {
+      font-weight: 500;
+      color: var(--color-text);
+    }
+
+    /* Hero メッシュグラデーション */
+    .hero-gradient {
+      background: radial-gradient(ellipse 80% 60% at 20% 30%, rgba(201, 184, 176, 0.35) 0%, transparent 70%),
+                  radial-gradient(ellipse 60% 80% at 80% 70%, rgba(138, 155, 179, 0.25) 0%, transparent 70%),
+                  radial-gradient(ellipse 100% 100% at 50% 50%, var(--color-mist) 0%, #e8e0db 100%);
+    }
+
+    /* サービスカード */
+    .service-card {
+      background: white;
+      border: 1px solid rgba(201, 184, 176, 0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(61, 53, 48, 0.08);
+      border-color: var(--color-dawn);
+    }
+
+    /* アコーディオン */
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s ease;
+    }
+
+    .faq-content.open {
+      max-height: 300px;
+    }
+
+    .faq-icon {
+      transition: transform 0.3s ease;
+    }
+
+    .faq-item.active .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    /* スクロールバー非表示（モーダル内） */
+    #service-modal ::-webkit-scrollbar {
+      width: 4px;
+    }
+    #service-modal ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    #service-modal ::-webkit-scrollbar-thumb {
+      background: var(--color-dawn);
+      border-radius: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav id="main-nav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+  <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+    <a href="#hero" class="nav-logo font-serif text-lg tracking-widest text-[var(--color-text)] hover:text-[var(--color-accent)] transition-colors duration-300">
+      ナミダ・ノ・アト
+    </a>
+    <div class="hidden md:flex items-center gap-8">
+      <a href="#story" class="nav-link text-sm tracking-wider text-[var(--color-text)] opacity-70 hover:opacity-100 hover:text-[var(--color-accent)] transition-all duration-300">想い</a>
+      <a href="#services" class="nav-link text-sm tracking-wider text-[var(--color-text)] opacity-70 hover:opacity-100 hover:text-[var(--color-accent)] transition-all duration-300">サービス</a>
+      <a href="#flow" class="nav-link text-sm tracking-wider text-[var(--color-text)] opacity-70 hover:opacity-100 hover:text-[var(--color-accent)] transition-all duration-300">流れ</a>
+      <a href="#contact" class="nav-cta text-sm tracking-wider px-5 py-2 border border-[var(--color-accent)] text-[var(--color-accent)] hover:bg-[var(--color-accent)] hover:text-white transition-all duration-300 rounded-full">
+        ご相談
+      </a>
+    </div>
+    <button id="menu-toggle" class="md:hidden p-2 text-[var(--color-text)]" aria-label="メニューを開く">
+      <i data-lucide="menu" class="w-5 h-5"></i>
+    </button>
+  </div>
+  <!-- モバイルメニュー -->
+  <div id="mobile-menu" class="hidden md:hidden bg-[var(--color-mist)]/95 backdrop-blur-md border-t border-[var(--color-dawn)]/30">
+    <div class="flex flex-col px-6 py-4 gap-4">
+      <a href="#story" class="mobile-nav-link text-sm tracking-wider text-[var(--color-text)] py-2">想い</a>
+      <a href="#services" class="mobile-nav-link text-sm tracking-wider text-[var(--color-text)] py-2">サービス</a>
+      <a href="#flow" class="mobile-nav-link text-sm tracking-wider text-[var(--color-text)] py-2">流れ</a>
+      <a href="#faq" class="mobile-nav-link text-sm tracking-wider text-[var(--color-text)] py-2">よくある質問</a>
+      <a href="#contact" class="text-sm tracking-wider px-5 py-2 border border-[var(--color-accent)] text-[var(--color-accent)] text-center rounded-full">ご相談</a>
+    </div>
+  </div>
+</nav>
+
+<script>
+  // スクロール50px以降でblur適用
+  const nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+      nav.style.backgroundColor = 'rgba(240, 235, 232, 0.88)';
+      nav.style.backdropFilter = 'blur(12px)';
+      nav.style.webkitBackdropFilter = 'blur(12px)';
+      nav.style.boxShadow = '0 1px 20px rgba(61, 53, 48, 0.06)';
+    } else {
+      nav.style.backgroundColor = 'transparent';
+      nav.style.backdropFilter = 'none';
+      nav.style.webkitBackdropFilter = 'none';
+      nav.style.boxShadow = 'none';
+    }
+  }, { passive: true });
+
+  // モバイルメニュートグル
+  const menuToggle = document.getElementById('menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  menuToggle.addEventListener('click', () => {
+    mobileMenu.classList.toggle('hidden');
+  });
+
+  // モバイルメニュー内リンククリックで閉じる
+  document.querySelectorAll('.mobile-nav-link').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.add('hidden');
+    });
+  });
+</script>
+
+
+  <main>
+    
+<section id="hero" class="min-h-screen flex items-center justify-center relative overflow-hidden pt-20"
+  style="background-image: url('https://images.unsplash.com/photo-1769976372688-2f8d0678eac0?w=1920&q=80&fm=webp&fit=crop'); background-size: cover; background-position: center;">
+  <!-- グラデーションオーバーレイ：中央テキスト部分だけ保護 -->
+  <div class="absolute inset-0" style="background: radial-gradient(ellipse 60% 55% at 50% 45%, rgba(240,235,232,0.82) 0%, rgba(240,235,232,0.45) 55%, rgba(240,235,232,0.10) 100%);"></div>
+
+  <!-- 装飾：霧のオーブ -->
+  <div class="absolute top-1/4 left-1/6 w-80 h-80 rounded-full opacity-20 blur-3xl" style="background: radial-gradient(circle, var(--color-dawn), transparent);"></div>
+  <div class="absolute bottom-1/4 right-1/6 w-64 h-64 rounded-full opacity-15 blur-3xl" style="background: radial-gradient(circle, var(--color-horizon), transparent);"></div>
+
+  <div class="section-container text-center relative z-10 py-20">
+    <!-- ラベル -->
+    <p class="fade-in" style="transition-delay: 0.1s; font-size: 0.8rem; letter-spacing: 0.3em; text-transform: uppercase; margin-bottom: 1.25rem; display: inline-block; color: var(--color-accent); background: rgba(240,235,232,0.75); padding: 0.4rem 1.2rem; border-radius: 9999px; backdrop-filter: blur(4px);">
+      記憶の整理箱
+    </p>
+
+    <!-- メインコピー -->
+    <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl font-light text-[var(--color-text)] mb-8 leading-tight fade-in" style="transition-delay: 0.25s;">
+      やっと、一歩。
+    </h1>
+
+    <!-- サブコピー -->
+    <p class="text-lg md:text-xl text-[var(--color-text)]/70 font-light max-w-lg mx-auto leading-loose mb-4 fade-in" style="transition-delay: 0.4s;">
+      別れた恋人との思い出の品を、<br class="hidden md:inline">感謝と区切りとともに、整理する。
+    </p>
+
+    <!-- 一文判断 -->
+    <p class="text-base tracking-wider mb-14 fade-in" style="transition-delay: 0.5s; color: var(--color-text); text-shadow: 0 1px 8px rgba(240,235,232,0.9), 0 0 20px rgba(240,235,232,0.7);">
+      これを手放したとき、あなたの新しい物語が始まります
+    </p>
+
+    <!-- CTA -->
+    <div class="flex flex-col sm:flex-row gap-4 justify-center items-center fade-in" style="transition-delay: 0.6s;">
+      <a href="https://lin.ee/example" target="_blank" rel="noopener" class="flex items-center gap-2 px-10 py-4 bg-[var(--color-accent)] text-white text-base tracking-widest rounded-full hover:bg-[var(--color-horizon)] transition-all duration-300 shadow-sm hover:shadow-md">
+        <i data-lucide="message-circle" class="w-5 h-5"></i>
+        LINEで相談する
+      </a>
+      <a href="#services" class="flex items-center gap-2 px-10 py-4 border border-[var(--color-dawn)] text-[var(--color-text)] text-base tracking-widest rounded-full hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] transition-all duration-300">
+        サービスを見る
+        <i data-lucide="arrow-down" class="w-4 h-4"></i>
+      </a>
+    </div>
+
+    <!-- スクロールヒント -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 fade-in" style="transition-delay: 1s;">
+      <div class="scroll-line w-px h-12 bg-gradient-to-b from-[var(--color-dawn)] to-transparent"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  @keyframes scrollLine {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+  .scroll-line {
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+</style>
+
+<section id="story" class="py-24 md:py-32">
+  <div class="section-container">
+    <!-- ラベル・タイトル -->
+    <p class="section-label text-center fade-in">Story</p>
+    <h2 class="section-title text-2xl md:text-3xl text-center mb-12 fade-in" style="transition-delay: 0.1s;">
+      屋号に込めた想い
+    </h2>
+    <div class="section-divider fade-in"></div>
+
+    <!-- 写真＋テキスト 2カラム -->
+    <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-center max-w-3xl mx-auto">
+
+      <!-- 写真モザイク（3枚） -->
+      <div class="fade-in" style="transition-delay: 0.1s;" data-aos="fade-right">
+        <div class="grid grid-cols-2 grid-rows-2 gap-3 h-[420px]">
+          <!-- メイン写真（左・縦長） -->
+          <div class="relative rounded-2xl overflow-hidden row-span-2">
+            <img
+              src="https://images.unsplash.com/photo-1554195417-cbd343a23a62?w=600&q=80&fm=webp&fit=crop"
+              alt="手紙を持つ手"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full object-cover"
+            >
+            <div class="absolute inset-0" style="background: linear-gradient(to bottom, transparent 60%, rgba(240,235,232,0.25) 100%);"></div>
+          </div>
+          <!-- サブ写真1（右上） -->
+          <div class="relative rounded-2xl overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1471897488648-5eae4ac6686b?w=400&q=80&fm=webp&fit=crop"
+              alt="窓辺に佇む人"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full object-cover"
+            >
+            <div class="absolute inset-0" style="background: linear-gradient(to bottom, transparent 50%, rgba(240,235,232,0.3) 100%);"></div>
+          </div>
+          <!-- サブ写真2（右下） -->
+          <div class="relative rounded-2xl overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?w=400&q=80&fm=webp&fit=crop"
+              alt="光差す静かな景色"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full object-cover"
+            >
+            <div class="absolute inset-0" style="background: linear-gradient(to bottom, transparent 50%, rgba(240,235,232,0.3) 100%);"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- テキスト -->
+      <div class="space-y-6" data-aos="fade-left" data-aos-delay="80">
+        <p class="text-[var(--color-text)]/70 leading-loose text-sm md:text-base fade-in" style="transition-delay: 0.15s;">
+          涙を流したあとに、ふと顔を上げた時に見える景色は、以前より少しだけ澄んでいるはずです。
+        </p>
+
+        <!-- 引用ブロック -->
+        <blockquote class="border-l-2 border-[var(--color-dawn)] pl-5 py-1 fade-in" style="transition-delay: 0.2s;">
+          <p class="font-serif text-lg md:text-xl text-[var(--color-text)] leading-relaxed font-light">
+            モノを動かすことで、<br>心が動く。
+          </p>
+        </blockquote>
+
+        <p class="text-[var(--color-text)]/70 leading-loose text-sm fade-in" style="transition-delay: 0.25s;">
+          私はかつて遺品整理士として、多くの「故人の想い」に触れてきました。その経験の中で気づいたのは、生きている人間の「過去の恋への執着」もまた、持ち主の時間を止めてしまう重い荷物だということ。
+        </p>
+
+        <p class="text-[var(--color-text)]/70 leading-loose text-sm fade-in" style="transition-delay: 0.3s;">
+          私自身も、大切な品を捨てられずに立ち止まった経験があります。失恋を「恥ずべき失敗」ではなく、次の幸せのための「大切な通過点」として歩んでいける人を増やしたい——そのためにこの場所があります。
+        </p>
+      </div>
+    </div>
+
+    <!-- ポイント3項目 -->
+    <div class="mt-20 grid grid-cols-1 md:grid-cols-3 gap-6 max-w-2xl mx-auto">
+      <div class="text-center fade-in" style="transition-delay: 0.2s;">
+        <div class="w-10 h-10 rounded-full bg-[var(--color-dawn)]/20 flex items-center justify-center mx-auto mb-3">
+          <i data-lucide="heart" class="w-4 h-4 text-[var(--color-accent)]"></i>
+        </div>
+        <p class="text-xs tracking-wider text-[var(--color-accent)] mb-1">感謝とともに</p>
+        <p class="text-xs text-[var(--color-text)]/60 leading-relaxed">ゴミとして捨てるのではなく、<br>丁寧に手放す</p>
+      </div>
+      <div class="text-center fade-in" style="transition-delay: 0.3s;">
+        <div class="w-10 h-10 rounded-full bg-[var(--color-dawn)]/20 flex items-center justify-center mx-auto mb-3">
+          <i data-lucide="shield" class="w-4 h-4 text-[var(--color-accent)]"></i>
+        </div>
+        <p class="text-xs tracking-wider text-[var(--color-accent)] mb-1">プライバシー保護</p>
+        <p class="text-xs text-[var(--color-text)]/60 leading-relaxed">住所非公開・<br>匿名相談に対応</p>
+      </div>
+      <div class="text-center fade-in" style="transition-delay: 0.4s;">
+        <div class="w-10 h-10 rounded-full bg-[var(--color-dawn)]/20 flex items-center justify-center mx-auto mb-3">
+          <i data-lucide="clock" class="w-4 h-4 text-[var(--color-accent)]"></i>
+        </div>
+        <p class="text-xs tracking-wider text-[var(--color-accent)] mb-1">急かさない</p>
+        <p class="text-xs text-[var(--color-text)]/60 leading-relaxed">準備できたときに、<br>あなたのペースで</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="py-24 md:py-32 bg-white/40">
+  <div class="section-container">
+    <!-- ヘッダー -->
+    <div class="text-center mb-16">
+      <p class="section-label fade-in">Services</p>
+      <h2 class="section-title text-2xl md:text-3xl fade-in" style="transition-delay: 0.1s;">
+        4つのお手伝い
+      </h2>
+      <div class="section-divider fade-in"></div>
+      <p class="text-sm text-[var(--color-text)]/50 max-w-md mx-auto leading-loose mt-6 fade-in" style="transition-delay: 0.2s;">
+        どれがいいか分からなくても大丈夫です。<br>LINEで相談しながら一緒に考えます。
+      </p>
+    </div>
+
+    <!-- ムード画像 -->
+    <div class="relative rounded-2xl overflow-hidden mb-12 h-48 md:h-56 max-w-2xl mx-auto fade-in" style="transition-delay: 0.15s;" data-aos="fade-up">
+      <img
+        src="https://images.unsplash.com/photo-1686021799733-db9b5e4d6dee?w=1200&q=80&fm=webp&fit=crop"
+        alt="丁寧に包まれた思い出の品"
+        loading="lazy"
+        decoding="async"
+        class="w-full h-full object-cover"
+      >
+      <div class="absolute inset-0" style="background: linear-gradient(to right, rgba(240,235,232,0.55) 0%, transparent 50%, rgba(240,235,232,0.35) 100%);"></div>
+      <p class="absolute bottom-5 left-6 font-serif text-sm text-[var(--color-text)]/80 tracking-wider">
+        ひとつひとつ、丁寧に。
+      </p>
+    </div>
+
+    <!-- サービスカード一覧 -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+      
+      <div class="service-card rounded-2xl p-6 flex flex-col fade-in" style="transition-delay: 0s;" data-aos="fade-up" data-aos-delay="0">
+        <!-- アイコン -->
+        <div class="w-10 h-10 rounded-full bg-[var(--color-mist)] flex items-center justify-center mb-4">
+          <i data-lucide="package" class="w-4 h-4 text-[var(--color-accent)]"></i>
+        </div>
+
+        <!-- サービス名 -->
+        <h3 class="font-serif text-lg text-[var(--color-text)] mb-1 leading-snug">思い出の整理パック</h3>
+        <p class="text-xs text-[var(--color-accent)] tracking-wider mb-3">ひとつひとつ、丁寧に。</p>
+
+        <!-- 概要 -->
+        <p class="text-xs text-[var(--color-text)]/60 leading-loose mb-4 flex-1">思い出の品を、あなたのペースで箱に入れて送るだけ。届いたものを、スタッフが心を込めて受け取ります。</p>
+
+        <!-- 価格 -->
+        <div class="flex items-center gap-2 mb-5">
+          <i data-lucide="tag" class="w-3 h-3 text-[var(--color-dawn)]"></i>
+          <span class="text-sm text-[var(--color-text)]/70">5,500円</span>
+          
+          <span class="text-xs text-[var(--color-text)]/40">（配送キット込み）</span>
+          
+        </div>
+
+        <!-- ボタン -->
+        <button
+          class="w-full py-2.5 border border-[var(--color-dawn)] text-[var(--color-text)]/70 text-xs tracking-widest rounded-full hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] transition-all duration-300"
+          data-service-id="pack"
+          aria-label="思い出の整理パックの詳細を見る"
+        >
+          くわしく見る
+        </button>
+      </div>
+      
+      <div class="service-card rounded-2xl p-6 flex flex-col fade-in" style="transition-delay: 0.1s;" data-aos="fade-up" data-aos-delay="80">
+        <!-- アイコン -->
+        <div class="w-10 h-10 rounded-full bg-[var(--color-mist)] flex items-center justify-center mb-4">
+          <i data-lucide="repeat" class="w-4 h-4 text-[var(--color-accent)]"></i>
+        </div>
+
+        <!-- サービス名 -->
+        <h3 class="font-serif text-lg text-[var(--color-text)] mb-1 leading-snug">委託販売代行</h3>
+        <p class="text-xs text-[var(--color-accent)] tracking-wider mb-3">誰かの新しい一歩に。</p>
+
+        <!-- 概要 -->
+        <p class="text-xs text-[var(--color-text)]/60 leading-loose mb-4 flex-1">品物が誰かの手に渡ることで、あなたの想いが次の誰かの物語に繋がります。売上の一部は支援団体に寄付されます。</p>
+
+        <!-- 価格 -->
+        <div class="flex items-center gap-2 mb-5">
+          <i data-lucide="tag" class="w-3 h-3 text-[var(--color-dawn)]"></i>
+          <span class="text-sm text-[var(--color-text)]/70">販売成立時に精算</span>
+          
+          <span class="text-xs text-[var(--color-text)]/40">（売上の20%を寄付、残りを返金）</span>
+          
+        </div>
+
+        <!-- ボタン -->
+        <button
+          class="w-full py-2.5 border border-[var(--color-dawn)] text-[var(--color-text)]/70 text-xs tracking-widest rounded-full hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] transition-all duration-300"
+          data-service-id="consign"
+          aria-label="委託販売代行の詳細を見る"
+        >
+          くわしく見る
+        </button>
+      </div>
+      
+      <div class="service-card rounded-2xl p-6 flex flex-col fade-in" style="transition-delay: 0.2s;" data-aos="fade-up" data-aos-delay="160">
+        <!-- アイコン -->
+        <div class="w-10 h-10 rounded-full bg-[var(--color-mist)] flex items-center justify-center mb-4">
+          <i data-lucide="flame" class="w-4 h-4 text-[var(--color-accent)]"></i>
+        </div>
+
+        <!-- サービス名 -->
+        <h3 class="font-serif text-lg text-[var(--color-text)] mb-1 leading-snug">物理的破壊＆供養オプション</h3>
+        <p class="text-xs text-[var(--color-accent)] tracking-wider mb-3">区切りを、形に。</p>
+
+        <!-- 概要 -->
+        <p class="text-xs text-[var(--color-text)]/60 leading-loose mb-4 flex-1">想いを込めて、きちんとお別れする儀式です。動画でご報告しますので、その瞬間をあなたも感じることができます。</p>
+
+        <!-- 価格 -->
+        <div class="flex items-center gap-2 mb-5">
+          <i data-lucide="tag" class="w-3 h-3 text-[var(--color-dawn)]"></i>
+          <span class="text-sm text-[var(--color-text)]/70">3,000円</span>
+          
+          <span class="text-xs text-[var(--color-text)]/40">（動画報告付き）</span>
+          
+        </div>
+
+        <!-- ボタン -->
+        <button
+          class="w-full py-2.5 border border-[var(--color-dawn)] text-[var(--color-text)]/70 text-xs tracking-widest rounded-full hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] transition-all duration-300"
+          data-service-id="ritual"
+          aria-label="物理的破壊＆供養オプションの詳細を見る"
+        >
+          くわしく見る
+        </button>
+      </div>
+      
+      <div class="service-card rounded-2xl p-6 flex flex-col fade-in" style="transition-delay: 0.30000000000000004s;" data-aos="fade-up" data-aos-delay="240">
+        <!-- アイコン -->
+        <div class="w-10 h-10 rounded-full bg-[var(--color-mist)] flex items-center justify-center mb-4">
+          <i data-lucide="pen-line" class="w-4 h-4 text-[var(--color-accent)]"></i>
+        </div>
+
+        <!-- サービス名 -->
+        <h3 class="font-serif text-lg text-[var(--color-text)] mb-1 leading-snug">お別れメッセージ代筆サービス</h3>
+        <p class="text-xs text-[var(--color-accent)] tracking-wider mb-3">言葉にできない気持ちを、言葉に。</p>
+
+        <!-- 概要 -->
+        <p class="text-xs text-[var(--color-text)]/60 leading-loose mb-4 flex-1">伝えられなかった気持ち、送り返したかった言葉。あなたの想いをヒアリングして、スタッフが手紙の形に整えます。</p>
+
+        <!-- 価格 -->
+        <div class="flex items-center gap-2 mb-5">
+          <i data-lucide="tag" class="w-3 h-3 text-[var(--color-dawn)]"></i>
+          <span class="text-sm text-[var(--color-text)]/70">2,000円</span>
+          
+        </div>
+
+        <!-- ボタン -->
+        <button
+          class="w-full py-2.5 border border-[var(--color-dawn)] text-[var(--color-text)]/70 text-xs tracking-widest rounded-full hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] transition-all duration-300"
+          data-service-id="letter"
+          aria-label="お別れメッセージ代筆サービスの詳細を見る"
+        >
+          くわしく見る
+        </button>
+      </div>
+      
+    </div>
+
+    <!-- 注釈 -->
+    <p class="text-center text-xs text-[var(--color-text)]/35 mt-10 fade-in">
+      複数のサービスを組み合わせてご利用いただけます。詳細はLINEにてご相談ください。
+    </p>
+  </div>
+</section>
+
+<section id="flow" class="py-24 md:py-32">
+  <div class="section-container">
+    <div class="text-center mb-16">
+      <p class="section-label fade-in">Flow</p>
+      <h2 class="section-title text-2xl md:text-3xl fade-in" style="transition-delay: 0.1s;">
+        ご利用の流れ
+      </h2>
+      <div class="section-divider fade-in"></div>
+      <p class="text-sm text-[var(--color-text)]/50 max-w-md mx-auto leading-loose mt-6 fade-in" style="transition-delay: 0.2s;">
+        最初の一歩は、LINEで相談するだけ。<br>それだけで十分です。
+      </p>
+    </div>
+
+    <div class="max-w-xl mx-auto">
+      <!-- ステップ1 -->
+      <div class="flex gap-6 mb-10 fade-in" style="transition-delay: 0.1s;" data-aos="fade-up">
+        <div class="flex flex-col items-center flex-shrink-0">
+          <div class="w-10 h-10 rounded-full bg-[var(--color-accent)] flex items-center justify-center text-white text-xs font-medium">1</div>
+          <div class="w-px flex-1 mt-2 bg-gradient-to-b from-[var(--color-dawn)] to-transparent min-h-8"></div>
+        </div>
+        <div class="pb-10">
+          <p class="text-xs tracking-wider text-[var(--color-accent)] mb-1">LINE相談</p>
+          <h3 class="font-serif text-base text-[var(--color-text)] mb-2">まず、話してみてください</h3>
+          <p class="text-xs text-[var(--color-text)]/60 leading-loose">
+            LINEで匿名のままご連絡ください。「どうしたいかまだ分からない」でも大丈夫。一緒に考えます。決める必要は、まだありません。
+          </p>
+        </div>
+      </div>
+
+      <!-- ステップ2 -->
+      <div class="flex gap-6 mb-10 fade-in" style="transition-delay: 0.2s;" data-aos="fade-up" data-aos-delay="80">
+        <div class="flex flex-col items-center flex-shrink-0">
+          <div class="w-10 h-10 rounded-full bg-[var(--color-dawn)] flex items-center justify-center text-white text-xs font-medium">2</div>
+          <div class="w-px flex-1 mt-2 bg-gradient-to-b from-[var(--color-dawn)] to-transparent min-h-8"></div>
+        </div>
+        <div class="pb-10">
+          <p class="text-xs tracking-wider text-[var(--color-accent)] mb-1">配送キット</p>
+          <h3 class="font-serif text-base text-[var(--color-text)] mb-2">キットが届いたら、あなたのペースで</h3>
+          <p class="text-xs text-[var(--color-text)]/60 leading-loose">
+            専用の箱と梱包材、着払い伝票をお送りします。急がなくていいです。準備できた日に、ひとつひとつ入れてください。
+          </p>
+        </div>
+      </div>
+
+      <!-- ステップ3 -->
+      <div class="flex gap-6 mb-10 fade-in" style="transition-delay: 0.3s;" data-aos="fade-up" data-aos-delay="160">
+        <div class="flex flex-col items-center flex-shrink-0">
+          <div class="w-10 h-10 rounded-full bg-[var(--color-dawn)] flex items-center justify-center text-white text-xs font-medium">3</div>
+          <div class="w-px flex-1 mt-2 bg-gradient-to-b from-[var(--color-dawn)] to-transparent min-h-8"></div>
+        </div>
+        <div class="pb-10">
+          <p class="text-xs tracking-wider text-[var(--color-accent)] mb-1">受取・確認</p>
+          <h3 class="font-serif text-base text-[var(--color-text)] mb-2">スタッフが丁寧に受け取ります</h3>
+          <p class="text-xs text-[var(--color-text)]/60 leading-loose">
+            品物が届いたら、スタッフが目録を作成し、LINEでご報告します。その後の処遇（委託販売・供養・廃棄）は、あなたが決めます。
+          </p>
+        </div>
+      </div>
+
+      <!-- ステップ4 -->
+      <div class="flex gap-6 fade-in" style="transition-delay: 0.4s;" data-aos="fade-up" data-aos-delay="240">
+        <div class="flex flex-col items-center flex-shrink-0">
+          <div class="w-10 h-10 rounded-full bg-[var(--color-horizon)] flex items-center justify-center flex-shrink-0">
+            <i data-lucide="sun" class="w-4 h-4 text-white"></i>
+          </div>
+        </div>
+        <div>
+          <p class="text-xs tracking-wider text-[var(--color-accent)] mb-1">新しい一歩</p>
+          <h3 class="font-serif text-base text-[var(--color-text)] mb-2">あなたの新しい物語が始まります</h3>
+          <p class="text-xs text-[var(--color-text)]/60 leading-loose">
+            品物を手放したあと、スタッフから最後のメッセージをお届けします。それが、あなたの新しい物語の始まりです。
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="voice" class="py-24 md:py-32 relative overflow-hidden"
+  style="background-image: url('https://images.unsplash.com/photo-1772208392422-bb2f2609097a?w=1200&q=80&fm=webp&fit=crop'); background-size: cover; background-position: center;">
+  <div class="absolute inset-0" style="background: rgba(240,235,232,0.30);"></div>
+
+  <div class="section-container relative z-10">
+    <div class="text-center mb-16">
+      <p class="section-label fade-in">Voice</p>
+      <h2 class="section-title text-2xl md:text-3xl fade-in" style="transition-delay: 0.1s;">
+        手放してよかった
+      </h2>
+      <div class="section-divider fade-in"></div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-3xl mx-auto">
+      
+      <figure class="bg-white/70 backdrop-blur-sm rounded-2xl p-6 border border-[var(--color-dawn)]/20 fade-in" style="transition-delay: 0s;" data-aos="fade-up" data-aos-delay="0">
+        <i data-lucide="quote" class="w-6 h-6 text-[var(--color-dawn)] mb-4"></i>
+        <blockquote class="text-xs text-[var(--color-text)]/70 leading-loose mb-4">
+          半年間、押し入れに入れたまま見ないようにしていました。送り出したとき、なぜか泣けました。でも翌朝は、久しぶりに窓を開けられた気がして。
+        </blockquote>
+        <figcaption class="flex items-center justify-between">
+          <div>
+            <span class="text-xs text-[var(--color-text)]/40">20代・女性</span>
+          </div>
+          <span class="text-xs text-[var(--color-accent)]/60 tracking-wider">思い出の整理パック</span>
+        </figcaption>
+      </figure>
+      
+      <figure class="bg-white/70 backdrop-blur-sm rounded-2xl p-6 border border-[var(--color-dawn)]/20 fade-in" style="transition-delay: 0.15s;" data-aos="fade-up" data-aos-delay="100">
+        <i data-lucide="quote" class="w-6 h-6 text-[var(--color-dawn)] mb-4"></i>
+        <blockquote class="text-xs text-[var(--color-text)]/70 leading-loose mb-4">
+          「供養してもらう」という選択肢があることを知らなかった。ゴミとして捨てるのがどうしてもできなかったので、心から救われました。
+        </blockquote>
+        <figcaption class="flex items-center justify-between">
+          <div>
+            <span class="text-xs text-[var(--color-text)]/40">30代・女性</span>
+          </div>
+          <span class="text-xs text-[var(--color-accent)]/60 tracking-wider">物理的破壊＆供養オプション</span>
+        </figcaption>
+      </figure>
+      
+      <figure class="bg-white/70 backdrop-blur-sm rounded-2xl p-6 border border-[var(--color-dawn)]/20 fade-in" style="transition-delay: 0.3s;" data-aos="fade-up" data-aos-delay="200">
+        <i data-lucide="quote" class="w-6 h-6 text-[var(--color-dawn)] mb-4"></i>
+        <blockquote class="text-xs text-[var(--color-text)]/70 leading-loose mb-4">
+          手紙を書いてもらって、声に出して読みました。それだけのことで、胸にあった重いものが少し、軽くなりました。
+        </blockquote>
+        <figcaption class="flex items-center justify-between">
+          <div>
+            <span class="text-xs text-[var(--color-text)]/40">20代・女性</span>
+          </div>
+          <span class="text-xs text-[var(--color-accent)]/60 tracking-wider">お別れメッセージ代筆サービス</span>
+        </figcaption>
+      </figure>
+      
+    </div>
+
+    <p class="text-center text-xs text-[var(--color-text)]/35 mt-10 fade-in">
+      ※ プライバシー保護のため、一部内容を編集しています。
+    </p>
+  </div>
+</section>
+
+<section id="media" class="py-24 md:py-32">
+  <div class="section-container">
+    <div class="text-center mb-16">
+      <p class="section-label fade-in">Media</p>
+      <h2 class="section-title text-2xl md:text-3xl fade-in" style="transition-delay: 0.1s;">
+        日々の発信
+      </h2>
+      <div class="section-divider fade-in"></div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl mx-auto">
+      <!-- Instagram -->
+      <a href="https://www.instagram.com/namida_no_ato/" target="_blank" rel="noopener"
+         class="group block bg-white/60 rounded-2xl p-8 border border-[var(--color-dawn)]/20 hover:border-[var(--color-accent)]/30 hover:shadow-lg transition-all duration-300 fade-in"
+         data-aos="fade-up">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-[var(--color-accent)] to-[var(--color-horizon)] flex items-center justify-center mb-4">
+          <i data-lucide="instagram" class="w-4 h-4 text-white"></i>
+        </div>
+        <h3 class="font-serif text-base text-[var(--color-text)] mb-2 group-hover:text-[var(--color-accent)] transition-colors duration-300">Instagram</h3>
+        <p class="text-xs text-[var(--color-text)]/55 leading-loose">
+          「手放してよかった」という利用者のエピソードや、日々の小さな気づきを発信しています。
+        </p>
+        <div class="flex items-center gap-1 mt-4 text-xs text-[var(--color-accent)]/70 group-hover:gap-2 transition-all duration-300">
+          <span class="tracking-wider">フォローする</span>
+          <i data-lucide="arrow-right" class="w-3 h-3"></i>
+        </div>
+      </a>
+
+      <!-- note -->
+      <a href="https://note.com/namida_no_ato/" target="_blank" rel="noopener"
+         class="group block bg-white/60 rounded-2xl p-8 border border-[var(--color-dawn)]/20 hover:border-[var(--color-accent)]/30 hover:shadow-lg transition-all duration-300 fade-in"
+         style="transition-delay: 0.15s;"
+         data-aos="fade-up" data-aos-delay="100">
+        <div class="w-10 h-10 rounded-full bg-[var(--color-dawn)]/40 flex items-center justify-center mb-4">
+          <i data-lucide="book-open" class="w-4 h-4 text-[var(--color-text)]"></i>
+        </div>
+        <h3 class="font-serif text-base text-[var(--color-text)] mb-2 group-hover:text-[var(--color-accent)] transition-colors duration-300">note</h3>
+        <p class="text-xs text-[var(--color-text)]/55 leading-loose">
+          失恋の処方箋コラム。一人で抱えていた気持ちに、言葉を与えるために書いています。
+        </p>
+        <div class="flex items-center gap-1 mt-4 text-xs text-[var(--color-accent)]/70 group-hover:gap-2 transition-all duration-300">
+          <span class="tracking-wider">読んでみる</span>
+          <i data-lucide="arrow-right" class="w-3 h-3"></i>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="py-24 md:py-32 bg-white/40">
+  <div class="section-container">
+    <div class="text-center mb-16">
+      <p class="section-label fade-in">FAQ</p>
+      <h2 class="section-title text-2xl md:text-3xl fade-in" style="transition-delay: 0.1s;">
+        よくある質問
+      </h2>
+      <div class="section-divider fade-in"></div>
+    </div>
+
+    <div class="max-w-2xl mx-auto space-y-3">
+      
+      <div class="faq-item border border-[var(--color-dawn)]/25 rounded-xl overflow-hidden bg-[var(--color-mist)] fade-in" style="transition-delay: 0s;" data-aos="fade-up" data-aos-delay="0">
+        <button class="faq-trigger w-full flex items-center justify-between px-6 py-4 text-left hover:bg-white/40 transition-colors duration-200" aria-expanded="false">
+          <span class="text-sm text-[var(--color-text)] leading-snug pr-4">相手に知られることはありますか？</span>
+          <i data-lucide="plus" class="faq-icon w-4 h-4 text-[var(--color-accent)] flex-shrink-0"></i>
+        </button>
+        <div class="faq-content px-6">
+          <p class="text-xs text-[var(--color-text)]/65 leading-loose pb-5">ありません。すべてのやり取りはあなたとスタッフの間だけで完結します。住所の公開もなく、外部に情報が漏れることはありません。</p>
+        </div>
+      </div>
+      
+      <div class="faq-item border border-[var(--color-dawn)]/25 rounded-xl overflow-hidden bg-[var(--color-mist)] fade-in" style="transition-delay: 0.06s;" data-aos="fade-up" data-aos-delay="50">
+        <button class="faq-trigger w-full flex items-center justify-between px-6 py-4 text-left hover:bg-white/40 transition-colors duration-200" aria-expanded="false">
+          <span class="text-sm text-[var(--color-text)] leading-snug pr-4">どんなものでも受け取ってもらえますか？</span>
+          <i data-lucide="plus" class="faq-icon w-4 h-4 text-[var(--color-accent)] flex-shrink-0"></i>
+        </button>
+        <div class="faq-content px-6">
+          <p class="text-xs text-[var(--color-text)]/65 leading-loose pb-5">衣類、アクセサリー、写真、手紙、ぬいぐるみ、小物など幅広く受け付けています。大型家具や危険物、食品は対応できません。迷う場合はLINEでご相談ください。</p>
+        </div>
+      </div>
+      
+      <div class="faq-item border border-[var(--color-dawn)]/25 rounded-xl overflow-hidden bg-[var(--color-mist)] fade-in" style="transition-delay: 0.12s;" data-aos="fade-up" data-aos-delay="100">
+        <button class="faq-trigger w-full flex items-center justify-between px-6 py-4 text-left hover:bg-white/40 transition-colors duration-200" aria-expanded="false">
+          <span class="text-sm text-[var(--color-text)] leading-snug pr-4">送った後に気が変わったら？</span>
+          <i data-lucide="plus" class="faq-icon w-4 h-4 text-[var(--color-accent)] flex-shrink-0"></i>
+        </button>
+        <div class="faq-content px-6">
+          <p class="text-xs text-[var(--color-text)]/65 leading-loose pb-5">品物が届いてから1週間以内であれば、返送のご相談が可能です（返送送料はご負担いただきます）。まずはLINEでご連絡ください。</p>
+        </div>
+      </div>
+      
+      <div class="faq-item border border-[var(--color-dawn)]/25 rounded-xl overflow-hidden bg-[var(--color-mist)] fade-in" style="transition-delay: 0.18s;" data-aos="fade-up" data-aos-delay="150">
+        <button class="faq-trigger w-full flex items-center justify-between px-6 py-4 text-left hover:bg-white/40 transition-colors duration-200" aria-expanded="false">
+          <span class="text-sm text-[var(--color-text)] leading-snug pr-4">一人では梱包できるか不安です。</span>
+          <i data-lucide="plus" class="faq-icon w-4 h-4 text-[var(--color-accent)] flex-shrink-0"></i>
+        </button>
+        <div class="faq-content px-6">
+          <p class="text-xs text-[var(--color-text)]/65 leading-loose pb-5">配送キットには梱包材と手順の案内が入っています。難しい場合はLINEでスタッフが個別にサポートします。完璧でなくて大丈夫です。</p>
+        </div>
+      </div>
+      
+      <div class="faq-item border border-[var(--color-dawn)]/25 rounded-xl overflow-hidden bg-[var(--color-mist)] fade-in" style="transition-delay: 0.24s;" data-aos="fade-up" data-aos-delay="200">
+        <button class="faq-trigger w-full flex items-center justify-between px-6 py-4 text-left hover:bg-white/40 transition-colors duration-200" aria-expanded="false">
+          <span class="text-sm text-[var(--color-text)] leading-snug pr-4">決済方法は？</span>
+          <i data-lucide="plus" class="faq-icon w-4 h-4 text-[var(--color-accent)] flex-shrink-0"></i>
+        </button>
+        <div class="faq-content px-6">
+          <p class="text-xs text-[var(--color-text)]/65 leading-loose pb-5">クレジットカード、銀行振込、コンビニ払いに対応しています。委託販売代行は販売成立後の精算のため、事前のお支払いは不要です。</p>
+        </div>
+      </div>
+      
+      <div class="faq-item border border-[var(--color-dawn)]/25 rounded-xl overflow-hidden bg-[var(--color-mist)] fade-in" style="transition-delay: 0.3s;" data-aos="fade-up" data-aos-delay="250">
+        <button class="faq-trigger w-full flex items-center justify-between px-6 py-4 text-left hover:bg-white/40 transition-colors duration-200" aria-expanded="false">
+          <span class="text-sm text-[var(--color-text)] leading-snug pr-4">まだ手放す決心がついていないのですが。</span>
+          <i data-lucide="plus" class="faq-icon w-4 h-4 text-[var(--color-accent)] flex-shrink-0"></i>
+        </button>
+        <div class="faq-content px-6">
+          <p class="text-xs text-[var(--color-text)]/65 leading-loose pb-5">それで大丈夫です。LINEでの匿名相談だけでも歓迎します。話すだけでいい、という利用の仕方も多くあります。急かすことはしません。</p>
+        </div>
+      </div>
+      
+    </div>
+
+    <div class="text-center mt-12 fade-in">
+      <p class="text-xs text-[var(--color-text)]/45 mb-4">他にも気になることがあれば、LINEで気軽にどうぞ。</p>
+      <a href="https://lin.ee/example" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-xs text-[var(--color-accent)] tracking-wider border-b border-[var(--color-accent)]/40 pb-0.5 hover:border-[var(--color-accent)] transition-colors duration-200">
+        <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+        LINEで質問する
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('.faq-trigger').forEach(trigger => {
+    trigger.addEventListener('click', () => {
+      const item = trigger.closest('.faq-item');
+      const content = item.querySelector('.faq-content');
+      const isOpen = item.classList.contains('active');
+
+      // 全て閉じる
+      document.querySelectorAll('.faq-item.active').forEach(open => {
+        open.classList.remove('active');
+        open.querySelector('.faq-content').classList.remove('open');
+        open.querySelector('.faq-trigger').setAttribute('aria-expanded', 'false');
+      });
+
+      // クリックしたものを開く（既に開いていれば閉じたまま）
+      if (!isOpen) {
+        item.classList.add('active');
+        content.classList.add('open');
+        trigger.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+</script>
+
+<section id="contact" class="py-24 md:py-32 relative overflow-hidden"
+  style="background-image: url('https://images.unsplash.com/photo-1759513333649-d3df6ef661c7?w=1920&q=80&fm=webp&fit=crop'); background-size: cover; background-position: center;">
+  <div class="absolute inset-0" style="background: linear-gradient(to bottom, rgba(240,235,232,0.78) 0%, rgba(240,235,232,0.68) 100%);"></div>
+
+  <div class="section-container relative z-10">
+    <div class="max-w-xl mx-auto text-center">
+      <!-- 上部の装飾線 -->
+      <div class="flex items-center gap-4 mb-12 fade-in">
+        <div class="flex-1 h-px bg-gradient-to-r from-transparent to-[var(--color-dawn)]/40"></div>
+        <i data-lucide="feather" class="w-4 h-4 text-[var(--color-dawn)]"></i>
+        <div class="flex-1 h-px bg-gradient-to-l from-transparent to-[var(--color-dawn)]/40"></div>
+      </div>
+
+      <p class="section-label fade-in">Contact</p>
+      <h2 class="section-title text-2xl md:text-3xl mb-6 fade-in" style="transition-delay: 0.1s;">
+        準備ができたら、<br>いつでも。
+      </h2>
+
+      <p class="text-sm text-[var(--color-text)]/55 leading-loose mb-10 fade-in" style="transition-delay: 0.2s;">
+        決める必要はありません。話すだけでも大丈夫。<br>
+        あなたのペースに合わせて、一緒に考えます。<br>
+        匿名のままで相談できます。
+      </p>
+
+      <!-- LINE CTA ボタン -->
+      <div class="fade-in" style="transition-delay: 0.3s;" data-aos="zoom-in">
+        <a href="https://lin.ee/example" target="_blank" rel="noopener"
+           class="inline-flex items-center gap-3 px-10 py-4 bg-[var(--color-accent)] text-white text-sm tracking-widest rounded-full hover:bg-[var(--color-horizon)] transition-all duration-300 shadow-md hover:shadow-lg">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          LINE公式アカウントを開く
+        </a>
+      </div>
+
+      <p class="text-xs text-[var(--color-text)]/35 mt-4 fade-in" style="transition-delay: 0.4s;">
+        匿名でのご相談も歓迎します
+      </p>
+
+      <!-- 補足情報 -->
+      <div class="mt-16 grid grid-cols-3 gap-6 fade-in" style="transition-delay: 0.5s;">
+        <div class="text-center">
+          <i data-lucide="map-pin-off" class="w-4 h-4 text-[var(--color-dawn)] mx-auto mb-2"></i>
+          <p class="text-xs text-[var(--color-text)]/40 leading-relaxed">住所非公開<br>（プライバシー保護）</p>
+        </div>
+        <div class="text-center">
+          <i data-lucide="truck" class="w-4 h-4 text-[var(--color-dawn)] mx-auto mb-2"></i>
+          <p class="text-xs text-[var(--color-text)]/40 leading-relaxed">全国対応<br>（配送・オンライン）</p>
+        </div>
+        <div class="text-center">
+          <i data-lucide="shield-check" class="w-4 h-4 text-[var(--color-dawn)] mx-auto mb-2"></i>
+          <p class="text-xs text-[var(--color-text)]/40 leading-relaxed">情報管理<br>（外部共有なし）</p>
+        </div>
+      </div>
+
+      <!-- 区切り線 -->
+      <div class="mt-16 flex items-center gap-4 fade-in">
+        <div class="flex-1 h-px bg-gradient-to-r from-transparent to-[var(--color-dawn)]/40"></div>
+        <p class="text-xs text-[var(--color-text)]/30 tracking-widest">ナミダ・ノ・アト</p>
+        <div class="flex-1 h-px bg-gradient-to-l from-transparent to-[var(--color-dawn)]/40"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  </main>
+
+  <!-- フッター -->
+  <footer class="py-12 border-t border-[var(--color-dawn)]/30">
+    <div class="section-container text-center">
+      <p class="font-serif text-lg tracking-widest text-[var(--color-text)] mb-2">ナミダ・ノ・アト</p>
+      <p class="text-xs text-[var(--color-text)]/40 tracking-wider mb-6">記憶の整理箱</p>
+      <div class="flex justify-center gap-6 mb-8">
+        <a href="https://www.instagram.com/namida_no_ato/" target="_blank" rel="noopener" class="text-xs text-[var(--color-text)]/50 hover:text-[var(--color-accent)] tracking-wider transition-colors duration-200">Instagram</a>
+        <a href="https://note.com/namida_no_ato/" target="_blank" rel="noopener" class="text-xs text-[var(--color-text)]/50 hover:text-[var(--color-accent)] tracking-wider transition-colors duration-200">note</a>
+        <a href="https://lin.ee/example" target="_blank" rel="noopener" class="text-xs text-[var(--color-text)]/50 hover:text-[var(--color-accent)] tracking-wider transition-colors duration-200">LINE</a>
+      </div>
+      <p class="text-xs text-[var(--color-text)]/30">&copy; 2024 ナミダ・ノ・アト. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- サービスモーダル -->
+<div id="service-modal" class="modal-overlay fixed inset-0 z-[100] flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <!-- 背景オーバーレイ -->
+  <div class="modal-backdrop absolute inset-0 bg-[var(--color-text)]/40 backdrop-blur-sm" id="modal-backdrop"></div>
+
+  <!-- モーダル本体 -->
+  <div class="modal-content relative w-full max-w-2xl max-h-[85vh] bg-[var(--color-mist)] rounded-2xl shadow-2xl overflow-hidden flex flex-col transform scale-95 transition-transform duration-300">
+    <!-- ヘッダー -->
+    <div class="flex items-start justify-between p-6 border-b border-[var(--color-dawn)]/30 flex-shrink-0">
+      <div>
+        <p id="modal-service-name" class="text-xs tracking-[0.2em] text-[var(--color-accent)] mb-1 uppercase"></p>
+        <h2 id="modal-title" class="font-serif text-xl text-[var(--color-text)] leading-snug"></h2>
+      </div>
+      <button id="modal-close" class="ml-4 flex-shrink-0 p-2 text-[var(--color-text)]/40 hover:text-[var(--color-text)] transition-colors duration-200 rounded-full hover:bg-[var(--color-dawn)]/20" aria-label="閉じる">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- 価格バッジ -->
+    <div class="px-6 pt-4 flex-shrink-0">
+      <span class="inline-flex items-center gap-2 text-sm text-[var(--color-text)]/70 bg-[var(--color-dawn)]/20 px-3 py-1.5 rounded-full">
+        <i data-lucide="tag" class="w-3.5 h-3.5"></i>
+        <span id="modal-price"></span>
+        <span id="modal-price-note" class="text-xs opacity-70"></span>
+      </span>
+    </div>
+
+    <!-- 本文（スクロール可） -->
+    <div class="overflow-y-auto flex-1 px-6 pb-6 pt-4">
+      <div id="modal-detail" class="prose-custom text-[var(--color-text)]/80 leading-loose text-sm"></div>
+    </div>
+
+    <!-- フッター CTA -->
+    <div class="p-6 border-t border-[var(--color-dawn)]/30 flex-shrink-0 bg-[var(--color-mist)]">
+      <a href="https://lin.ee/example" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 w-full py-3 bg-[var(--color-accent)] text-white rounded-full text-sm tracking-widest hover:bg-[var(--color-horizon)] transition-colors duration-300">
+        <i data-lucide="message-circle" class="w-4 h-4"></i>
+        LINEで相談する
+      </a>
+      <p class="text-center text-xs text-[var(--color-text)]/40 mt-2">匿名でのご相談も歓迎します</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const modal = document.getElementById('service-modal');
+  const modalContent = modal.querySelector('.modal-content');
+  const modalClose = document.getElementById('modal-close');
+  const modalBackdrop = document.getElementById('modal-backdrop');
+
+  const servicesData = [{"id":"pack","icon":"package","name":"思い出の整理パック","price":"5,500円","priceNote":"配送キット込み","tagline":"ひとつひとつ、丁寧に。","summary":"思い出の品を、あなたのペースで箱に入れて送るだけ。届いたものを、スタッフが心を込めて受け取ります。","detail":"あなたが準備できたとき、箱に入れて送るだけでいい。\n\n配送キットが届いたら、思い出の品をひとつひとつ、自分のペースで梱包してください。急かさなくていいです。何日かけても構いません。\n\n届いた品は、スタッフが丁寧に受け取り、目録を作成してご連絡します。その後の処遇（委託販売・供養・廃棄）はあなたが決めます。\n\n**含まれるもの**\n- 専用配送キット（箱・梱包材・着払い伝票）\n- 受取・目録作成\n- 1ヶ月間の保管（相談の上、延長可）\n- 報告メッセージ（LINEまたはメール）\n\n**料金**：5,500円（税込）"},{"id":"consign","icon":"repeat","name":"委託販売代行","price":"販売成立時に精算","priceNote":"売上の20%を寄付、残りを返金","tagline":"誰かの新しい一歩に。","summary":"品物が誰かの手に渡ることで、あなたの想いが次の誰かの物語に繋がります。売上の一部は支援団体に寄付されます。","detail":"手放すことで、誰かの新しい物語が始まるかもしれない。\n\n「捨てるのはもったいないけれど、もう見ていられない」という品物を、代わりに販売します。\n\n売上が出た場合、20%をDV被害者支援団体に寄付し、残りをあなたにお返しします。売れなくても、費用は発生しません。\n\n**流れ**\n1. 思い出の整理パックで品物を送付\n2. スタッフが状態を確認・撮影\n3. フリマアプリ等に出品（価格はご相談）\n4. 販売成立後、売上から精算・振込\n\n**料金**：販売成立時のみ精算（売上の20%が手数料・寄付に充当）\n\n※ 販売できない場合は、他の処遇方法をご提案します。"},{"id":"ritual","icon":"flame","name":"物理的破壊＆供養オプション","price":"3,000円","priceNote":"動画報告付き","tagline":"区切りを、形に。","summary":"想いを込めて、きちんとお別れする儀式です。動画でご報告しますので、その瞬間をあなたも感じることができます。","detail":"「捨てたい」ではなく、「ちゃんとお別れしたい」という気持ちに応えます。\n\n物理的に壊すことで区切りをつけたい方、または丁寧に供養して手放したい方のためのオプションです。\n\n**破壊オプション**\n品物をスタッフが責任を持って物理的に処分します。その様子を動画で記録してお送りします（顔は映りません）。\n\n**供養オプション**\n提携する神社・お寺にて、まとめてご供養いただきます。証明書をご希望の方はご相談ください。\n\nどちらも選べますし、両方選ぶことも可能です。\n\n**料金**：3,000円（税込）\n※ 思い出の整理パックとのセットでご利用ください。"},{"id":"letter","icon":"pen-line","name":"お別れメッセージ代筆サービス","price":"2,000円","priceNote":"","tagline":"言葉にできない気持ちを、言葉に。","summary":"伝えられなかった気持ち、送り返したかった言葉。あなたの想いをヒアリングして、スタッフが手紙の形に整えます。","detail":"言葉にすることで、気持ちに区切りがつくことがあります。\n\n送らなくていい手紙です。誰かに見せなくていい。ただ、自分の気持ちを言葉にして、品物と一緒に箱に入れて送り出す——それだけのための手紙です。\n\n**流れ**\n1. LINEまたはメールで、気持ちや思い出を教えていただく\n2. スタッフがヒアリングしながら、手紙の形に整える\n3. 完成した手紙をお送りする（データまたは印刷済み）\n4. ご希望があれば、品物と一緒に供養・処分\n\nどんな言葉も、正しくなくていいです。ぐちゃぐちゃのままでも、受け取ります。\n\n**料金**：2,000円（税込）\n※ 思い出の整理パックと同時のご利用をおすすめします。"}];
+
+  function openModal(serviceId) {
+    const service = servicesData.find(s => s.id === serviceId);
+    if (!service) return;
+
+    document.getElementById('modal-service-name').textContent = service.tagline;
+    document.getElementById('modal-title').textContent = service.name;
+    document.getElementById('modal-price').textContent = service.price;
+    document.getElementById('modal-price-note').textContent = service.priceNote;
+
+    // detailのMarkdown改行を処理
+    const detailHtml = service.detail
+      .replace(/\n\n/g, '</p><p class="mb-4">')
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\n- /g, '<br>・')
+      .replace(/\n(\d+)\. /g, '<br>$1. ');
+    document.getElementById('modal-detail').innerHTML = '<p class="mb-4">' + detailHtml + '</p>';
+
+    modal.classList.remove('opacity-0', 'pointer-events-none');
+    modal.classList.add('opacity-100');
+    modalContent.classList.remove('scale-95');
+    modalContent.classList.add('scale-100');
+    document.body.style.overflow = 'hidden';
+
+    // Lucide アイコンを再レンダリング
+    if (window.lucide) lucide.createIcons();
+  }
+
+  function closeModal() {
+    modal.classList.add('opacity-0');
+    modal.classList.remove('opacity-100');
+    modalContent.classList.add('scale-95');
+    modalContent.classList.remove('scale-100');
+    setTimeout(() => {
+      modal.classList.add('pointer-events-none');
+      document.body.style.overflow = '';
+    }, 300);
+  }
+
+  modalClose.addEventListener('click', closeModal);
+  modalBackdrop.addEventListener('click', closeModal);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
+  });
+
+  // サービスカードのボタンにイベント委譲
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-service-id]');
+    if (btn) {
+      openModal(btn.dataset.serviceId);
+    }
+  });
+</script>
+
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@0.536.0/dist/umd/lucide.js"></script>
+  <!-- AOS -->
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    // Lucide アイコン初期化
+    lucide.createIcons();
+
+    // AOS 初期化
+    AOS.init({
+      duration: 900,
+      easing: 'ease-out',
+      once: true,
+      offset: 60
+    });
+
+    // Intersection Observer（フェードイン）
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

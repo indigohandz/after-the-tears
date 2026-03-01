@@ -1,0 +1,103 @@
+<!-- サービスモーダル -->
+<div id="service-modal" class="modal-overlay fixed inset-0 z-[100] flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <!-- 背景オーバーレイ -->
+  <div class="modal-backdrop absolute inset-0 bg-[var(--color-text)]/40 backdrop-blur-sm" id="modal-backdrop"></div>
+
+  <!-- モーダル本体 -->
+  <div class="modal-content relative w-full max-w-2xl max-h-[85vh] bg-[var(--color-mist)] rounded-2xl shadow-2xl overflow-hidden flex flex-col transform scale-95 transition-transform duration-300">
+    <!-- ヘッダー -->
+    <div class="flex items-start justify-between p-6 border-b border-[var(--color-dawn)]/30 flex-shrink-0">
+      <div>
+        <p id="modal-service-name" class="text-xs tracking-[0.2em] text-[var(--color-accent)] mb-1 uppercase"></p>
+        <h2 id="modal-title" class="font-serif text-xl text-[var(--color-text)] leading-snug"></h2>
+      </div>
+      <button id="modal-close" class="ml-4 flex-shrink-0 p-2 text-[var(--color-text)]/40 hover:text-[var(--color-text)] transition-colors duration-200 rounded-full hover:bg-[var(--color-dawn)]/20" aria-label="閉じる">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- 価格バッジ -->
+    <div class="px-6 pt-4 flex-shrink-0">
+      <span class="inline-flex items-center gap-2 text-sm text-[var(--color-text)]/70 bg-[var(--color-dawn)]/20 px-3 py-1.5 rounded-full">
+        <i data-lucide="tag" class="w-3.5 h-3.5"></i>
+        <span id="modal-price"></span>
+        <span id="modal-price-note" class="text-xs opacity-70"></span>
+      </span>
+    </div>
+
+    <!-- 本文（スクロール可） -->
+    <div class="overflow-y-auto flex-1 px-6 pb-6 pt-4">
+      <div id="modal-detail" class="prose-custom text-[var(--color-text)]/80 leading-loose text-sm"></div>
+    </div>
+
+    <!-- フッター CTA -->
+    <div class="p-6 border-t border-[var(--color-dawn)]/30 flex-shrink-0 bg-[var(--color-mist)]">
+      <a href="{{ site.line }}" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 w-full py-3 bg-[var(--color-accent)] text-white rounded-full text-sm tracking-widest hover:bg-[var(--color-horizon)] transition-colors duration-300">
+        <i data-lucide="message-circle" class="w-4 h-4"></i>
+        LINEで相談する
+      </a>
+      <p class="text-center text-xs text-[var(--color-text)]/40 mt-2">匿名でのご相談も歓迎します</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const modal = document.getElementById('service-modal');
+  const modalContent = modal.querySelector('.modal-content');
+  const modalClose = document.getElementById('modal-close');
+  const modalBackdrop = document.getElementById('modal-backdrop');
+
+  const servicesData = {{ services | dump | safe }};
+
+  function openModal(serviceId) {
+    const service = servicesData.find(s => s.id === serviceId);
+    if (!service) return;
+
+    document.getElementById('modal-service-name').textContent = service.tagline;
+    document.getElementById('modal-title').textContent = service.name;
+    document.getElementById('modal-price').textContent = service.price;
+    document.getElementById('modal-price-note').textContent = service.priceNote;
+
+    // detailのMarkdown改行を処理
+    const detailHtml = service.detail
+      .replace(/\n\n/g, '</p><p class="mb-4">')
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\n- /g, '<br>・')
+      .replace(/\n(\d+)\. /g, '<br>$1. ');
+    document.getElementById('modal-detail').innerHTML = '<p class="mb-4">' + detailHtml + '</p>';
+
+    modal.classList.remove('opacity-0', 'pointer-events-none');
+    modal.classList.add('opacity-100');
+    modalContent.classList.remove('scale-95');
+    modalContent.classList.add('scale-100');
+    document.body.style.overflow = 'hidden';
+
+    // Lucide アイコンを再レンダリング
+    if (window.lucide) lucide.createIcons();
+  }
+
+  function closeModal() {
+    modal.classList.add('opacity-0');
+    modal.classList.remove('opacity-100');
+    modalContent.classList.add('scale-95');
+    modalContent.classList.remove('scale-100');
+    setTimeout(() => {
+      modal.classList.add('pointer-events-none');
+      document.body.style.overflow = '';
+    }, 300);
+  }
+
+  modalClose.addEventListener('click', closeModal);
+  modalBackdrop.addEventListener('click', closeModal);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
+  });
+
+  // サービスカードのボタンにイベント委譲
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-service-id]');
+    if (btn) {
+      openModal(btn.dataset.serviceId);
+    }
+  });
+</script>

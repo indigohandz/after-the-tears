@@ -10,11 +10,8 @@ import { dirname, join } from 'path';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
-// 環境変数が設定されていない場合のみ .env.local を読み込む
-// システム環境変数を優先、なければ .env.local から読み込む
-if (!process.env.UNSPLASH_ACCESS_KEY) {
-  config({ path: join(__dirname, '..', '.env.local') });
-}
+// .env.local を常に読み込み、ファイルの値でシステム環境変数を上書きする
+config({ path: join(__dirname, '..', '.env.local'), override: true });
 
 /**
  * Unsplash画像検索クラス

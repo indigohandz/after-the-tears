@@ -1,0 +1,60 @@
+<section id="hero" class="min-h-screen flex items-center justify-center relative overflow-hidden pt-20"
+  style="background-image: url('https://images.unsplash.com/photo-1769976372688-2f8d0678eac0?w=1920&q=80&fm=webp&fit=crop'); background-size: cover; background-position: center;">
+  <!-- グラデーションオーバーレイ：中央テキスト部分だけ保護 -->
+  <div class="absolute inset-0" style="background: radial-gradient(ellipse 60% 55% at 50% 45%, rgba(240,235,232,0.82) 0%, rgba(240,235,232,0.45) 55%, rgba(240,235,232,0.10) 100%);"></div>
+
+  <!-- 装飾：霧のオーブ -->
+  <div class="absolute top-1/4 left-1/6 w-80 h-80 rounded-full opacity-20 blur-3xl" style="background: radial-gradient(circle, var(--color-dawn), transparent);"></div>
+  <div class="absolute bottom-1/4 right-1/6 w-64 h-64 rounded-full opacity-15 blur-3xl" style="background: radial-gradient(circle, var(--color-horizon), transparent);"></div>
+
+  <div class="section-container text-center relative z-10 py-20">
+    <!-- ラベル -->
+    <p class="fade-in" style="transition-delay: 0.1s; font-size: 0.8rem; letter-spacing: 0.3em; text-transform: uppercase; margin-bottom: 1.25rem; display: inline-block; color: var(--color-accent); background: rgba(240,235,232,0.75); padding: 0.4rem 1.2rem; border-radius: 9999px; backdrop-filter: blur(4px);">
+      記憶の整理箱
+    </p>
+
+    <!-- メインコピー -->
+    <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl font-light text-[var(--color-text)] mb-8 leading-tight fade-in" style="transition-delay: 0.25s;">
+      やっと、一歩。
+    </h1>
+
+    <!-- サブコピー -->
+    <p class="text-lg md:text-xl text-[var(--color-text)]/70 font-light max-w-lg mx-auto leading-loose mb-4 fade-in" style="transition-delay: 0.4s;">
+      別れた恋人との思い出の品を、<br class="hidden md:inline">感謝と区切りとともに、整理する。
+    </p>
+
+    <!-- 一文判断 -->
+    <p class="text-base tracking-wider mb-14 fade-in" style="transition-delay: 0.5s; color: var(--color-text); text-shadow: 0 1px 8px rgba(240,235,232,0.9), 0 0 20px rgba(240,235,232,0.7);">
+      これを手放したとき、あなたの新しい物語が始まります
+    </p>
+
+    <!-- CTA -->
+    <div class="flex flex-col sm:flex-row gap-4 justify-center items-center fade-in" style="transition-delay: 0.6s;">
+      <a href="{{ site.line }}" target="_blank" rel="noopener" class="flex items-center gap-2 px-10 py-4 bg-[var(--color-accent)] text-white text-base tracking-widest rounded-full hover:bg-[var(--color-horizon)] transition-all duration-300 shadow-sm hover:shadow-md">
+        <i data-lucide="message-circle" class="w-5 h-5"></i>
+        LINEで相談する
+      </a>
+      <a href="#services" class="flex items-center gap-2 px-10 py-4 border border-[var(--color-dawn)] text-[var(--color-text)] text-base tracking-widest rounded-full hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] transition-all duration-300">
+        サービスを見る
+        <i data-lucide="arrow-down" class="w-4 h-4"></i>
+      </a>
+    </div>
+
+    <!-- スクロールヒント -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 fade-in" style="transition-delay: 1s;">
+      <div class="scroll-line w-px h-12 bg-gradient-to-b from-[var(--color-dawn)] to-transparent"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  @keyframes scrollLine {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+  .scroll-line {
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+</style>
